@@ -1,6 +1,6 @@
 # 2M-Topup
 
-[![CI](https://github.com/koo1F/2M-Topup-Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/koo1F/2M-Topup-Portfolio/actions/workflows/ci.yml)
+[![CI](https://github.com/koo1F/Topup/actions/workflows/ci.yml/badge.svg)](https://github.com/koo1F/Topup/actions/workflows/ci.yml)
 
 A fullstack wallet top-up demo built with **Next.js, TypeScript, Go, PostgreSQL, Redis, and Stripe**. Users can register, sign in, create a top-up, and view their wallet balance and transaction history. A separate Go worker processes payment webhooks asynchronously.
 
@@ -95,8 +95,8 @@ Go and Node.js do not need to be installed on the host when using Docker.
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/koo1F/2M-Topup-Portfolio.git
-cd 2M-Topup-Portfolio
+git clone https://github.com/koo1F/Topup.git
+cd Topup
 cp .env.example .env
 ```
 
@@ -246,7 +246,7 @@ These routes belong to the **Go API on port 8080**. Protected routes require `Au
 | GET | `/api/wallet` | JWT | Get current user's balance |
 | GET | `/api/wallet/transactions` | JWT | List current user's transactions |
 | POST | `/api/payment/create` | JWT + `Idempotency-Key` | Create payment; body: `{"amount":100,"method":"card"}` |
-| GET | `/api/payment/{id}/status` | JWT | Get payment status; see ownership limitation below |
+| GET | `/api/payment/{id}/status` | JWT | Get payment status (owner-only; returns HTTP 404 for non-owners) |
 | POST | `/api/webhooks/stripe` | Webhook signature | Verify and queue event |
 | GET | `/api/ready` | Public | Startup readiness |
 
