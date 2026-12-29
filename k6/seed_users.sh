@@ -1,9 +1,9 @@
 #!/bin/bash
 # seed_users.sh - Register test users for k6 load test
 
-TARGET_URL="https://backend-production-7e53.up.railway.app"
-NUM_USERS=100
-PASSWORD="Password123!"
+TARGET_URL="${TARGET_URL:-http://localhost:8080}"
+NUM_USERS="${NUM_USERS:-100}"
+PASSWORD="${TEST_PASSWORD:-Password123!}"
 
 echo "=== Seeding $NUM_USERS load test users to $TARGET_URL ==="
 

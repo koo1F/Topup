@@ -29,13 +29,13 @@ export const options = {
 };
 
 export function setup() {
-  const targetUrl = 'https://backend-production-7e53.up.railway.app';
-  const totalSeededUsers = 100;
+  const targetUrl = (__ENV.TARGET_URL || 'http://localhost:8080').replace(/\/$/, '');
+  const totalSeededUsers = Number(__ENV.NUM_USERS || 100);
+  const password = __ENV.TEST_PASSWORD || 'Password123!';
   const requests = [];
 
   for (let i = 1; i <= totalSeededUsers; i++) {
     const email = `user${i}@loadtest.com`;
-    const password = 'Password123!';
     requests.push([
       'POST',
       `${targetUrl}/api/auth/login`,
@@ -67,14 +67,14 @@ export function setup() {
 }
 
 export default function (data) {
-  const targetUrl = 'https://backend-production-7e53.up.railway.app';
+  const targetUrl = (__ENV.TARGET_URL || 'http://localhost:8080').replace(/\/$/, '');
   
   // Get current VU and Iteration numbers
   const vuId = exec.vu.idInInstance;
   const iterId = exec.vu.iterationInInstance;
   
-  // Map VUs to the 100 seeded users (0-99 index mapping)
-  const totalSeededUsers = 100;
+  // Map VUs to the seeded users
+  const totalSeededUsers = Number(__ENV.NUM_USERS || 100);
   const userIndex = ((vuId - 1) % totalSeededUsers);
   
   const token = data.tokens[userIndex];
